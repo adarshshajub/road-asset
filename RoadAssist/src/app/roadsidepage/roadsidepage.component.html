@@ -1,0 +1,61 @@
+<head>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"
+      integrity="sha384-wvfXpqpZZVQGK6TAh5PVlGOfQNHSoD2xbE+QkPxCAFlNEevoEH3Sl0sibVcOQVnN" crossorigin="anonymous">
+  
+  </head>
+  
+  <body>
+    <app-navbar></app-navbar>
+    <script src="./js/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"
+      integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN"
+      crossorigin="anonymous"> </script>
+    <script src="./js/bootstrap.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/js/bootstrap.min.js"></script>
+  
+    <div class="card-form">
+      <br>
+      <form class='form' [formGroup]="form" name='form' (ngSubmit)="userform.form.valid && Submit(userform.value)" #userform="ngForm">
+        <div class="box" >
+          <div class="form-head " style="background-color: rgba(255, 246, 169, 0.877);">
+            <h1>Road Side Emergency</h1>
+          </div>
+
+          <div class="signup-content2">
+           
+            <formly-form [model]="model" [fields]="fields" [options]="options" [form]="form"  class="formly-form" ></formly-form>
+            
+            <div class="text-danger" style="color: rgb(240, 49, 49); font-weight:bold ;font-size: 0.6cm; font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif" 
+            *ngIf="
+            ((bookingFormControl.mobile.touched || submitted) && bookingFormControl.mobile.errors?.required)
+            ||((bookingFormControl.location.touched || submitted) && bookingFormControl.location.errors?.required)
+            ||((bookingFormControl.vehicleModel.touched || submitted) && bookingFormControl.vehicleModel.errors?.required)
+            ||((bookingFormControl.brand.touched || submitted) && bookingFormControl.brand.errors?.required)
+            ||((bookingFormControl.name.touched || submitted) && bookingFormControl.name.errors?.required)
+            ||((bookingFormControl.cityName.touched || submitted) && bookingFormControl.cityName.errors?.required)
+            ||((bookingFormControl.type.touched || submitted) && bookingFormControl.type.errors?.required)
+            ||((bookingFormControl.fuel.touched || submitted) && bookingFormControl.fuel.errors?.required)
+            ||((bookingFormControl.issue.touched || submitted) && bookingFormControl.issue.errors?.required) ">
+              Please Fill Mandatory Fields <br><br>
+            </div>
+            <div class="text-danger" style="color: rgb(255, 0, 0); font-weight:bold ;font-size: 0.5cm;"
+            *ngIf="( submitted && !bookingFormControl.mobile.errors?.required 
+            && !bookingFormControl.brand.errors?.required && !bookingFormControl.location.errors?.required
+            && !bookingFormControl.vehicleModel.errors?.required && !bookingFormControl.name.errors?.required 
+            && !bookingFormControl.cityName.errors?.required && !bookingFormControl.type.errors?.required
+            && !bookingFormControl.issue.errors?.required && !bookingFormControl.fuel.errors?.required) ">
+              <div *ngIf="(!bookingFormControl.mobile.valid)" id="error" class="text-danger">
+                Please Enter Valid Mobile Number<br><br>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-success">Submit</button>
+            <!-- <input type="submit" value="Submit" class="submit-btn bg-warning" (click)="booking()"> -->
+            <br><br><br>
+          </div>
+        </div>
+      </form>
+    </div>
+    <br><br>
+  </body>
+  <router-outlet></router-outlet>

@@ -1,0 +1,93 @@
+<head>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"
+      integrity="sha384-wvfXpqpZZVQGK6TAh5PVlGOfQNHSoD2xbE+QkPxCAFlNEevoEH3Sl0sibVcOQVnN" crossorigin="anonymous">
+  
+  </head>
+  
+  <body>
+    <app-navbar></app-navbar>
+    <script src="./js/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"
+      integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN"
+      crossorigin="anonymous"> </script>
+    <script src="./js/bootstrap.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/js/bootstrap.min.js"></script>
+  
+    <div class="card-form"><br>
+      <form class='form' [formGroup]="booking" (ngSubmit)="Submit()">
+        <div class="signup-form" >
+          <div class="Signup-head " style="background-color: rgba(255, 246, 169, 0.877);">
+            <h1>Towing Service</h1>
+          </div>
+  
+          <!-- radio button -->
+          <!-- <div class="signup-content">
+            
+            <br>
+  
+            <input type="radio" name="type" id="bike" value="bike " class="input-hidden" formControlName="type">
+            <label for="bike">
+              <img src="../../assets/images/bike.jpg" alt="Bike">
+            </label>
+  
+            <input type="radio" name="type" id="car" value="car" class="input-hidden" formControlName="type">
+            <label for="car">
+              <img src="../../assets/images/car.jpg" alt="Car" style="margin-left: 20%;">
+            </label><br>
+  
+          </div> -->
+  
+          <div class="signup-content2">
+           <br><br>
+            <input type="text" placeholder="Name" class="input" name="name" id="name" formControlName="name" required><br>           
+            <input type="text" placeholder="Enter Your Location" class="input" name="location" id="location"
+              formControlName="location" required><br>    
+            <input type="text" placeholder="City" class="input1" name="city" id="city" formControlName="city" required>            
+              <select  class="input1" name="towing" id="towing" formControlName="towingtype" >
+                <option value=""> &nbsp;&nbsp;--Select towing type--</option>
+                <option value="Bike flatbed towing" >Bike Flatbed Towing</option>
+                <option value="Car flatbed towing">Car Flatbed Towing</option>
+                <option value="Car lifting towing" > Car Lifting Towing</option>
+              </select><br>
+  
+            <!-- <label for="contact"><b>Mobile Number</b></label><br> -->
+            <input type="text" placeholder="Mobile Number"  class="input" name="contact" id="contact"
+              formControlName="contact" required><br>
+            
+        
+  
+            <div class="text-danger" style="color: rgb(240, 49, 49); font-weight:bold ;font-size: 0.6cm; font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif" 
+            *ngIf="(
+            ((bookingFormControl.contact.touched || submitted) && bookingFormControl.contact.errors?.required)
+              ||((bookingFormControl.location.touched || submitted) && bookingFormControl.location.errors?.required)
+              ||((bookingFormControl.name.touched || submitted) && bookingFormControl.name.errors?.required)
+              ||((bookingFormControl.city.touched || submitted) && bookingFormControl.city.errors?.required)
+              ||((bookingFormControl.towingtype.touched || submitted) && bookingFormControl.towingtype.errors?.required))  
+              ">
+              Please Fill Mandatory Fields <br>
+            </div>
+  
+            <div class="text-danger" style="color: rgb(255, 0, 0); font-weight:bold ;font-size: 0.5cm;" 
+            *ngIf="( submitted && !bookingFormControl.contact.errors?.required 
+            && !bookingFormControl.location.errors?.required 
+            && !bookingFormControl.name.errors?.required 
+            && !bookingFormControl.city.errors?.required 
+            && !bookingFormControl.towingtype.errors?.required) ">
+          <div *ngIf="(!bookingFormControl.contact.valid)" id="error" class="text-danger">
+            Please enter a valid Mobile Number<br>
+          </div>
+        </div><br>
+  
+            <button type="submit" class="btn btn-success">Submit</button>
+           
+            <div style="color: rgba(138, 138, 138, 0.959);"></div>
+            <!-- <input type="submit" value="Submit" class="submit-btn bg-warning" (click)="booking()"> -->
+            <br><br>
+          </div>
+        </div>
+      </form>
+    </div>
+    <br><br>
+  </body>
+  <router-outlet></router-outlet>

@@ -1,0 +1,450 @@
+import { Component, OnInit } from '@angular/core';
+import { Validators, FormGroup, FormControl, FormBuilder } from '@angular/forms';
+import { Router } from '@angular/router';
+import Swal from 'sweetalert2';
+import { FormlyFormOptions, FormlyFieldConfig } from '@ngx-formly/core';
+import { FormlyModule } from '@ngx-formly/core';
+import { ServicerequestService } from '../servicerequest.service';
+import {Http,Response, Headers, RequestOptions } from '@angular/http';   
+import { VehicleDetailsService } from '../vehicle-details.service';
+import { DetailsService } from '../serviceFolder/details.service';
+
+@Component({
+  selector: 'app-majorservicepage',
+  templateUrl: './majorservicepage.component.html',
+  styleUrls: ['./majorservicepage.component.scss']
+})
+export class MajorservicepageComponent implements OnInit {
+
+  Repdata:any; 
+  Details:any; 
+  valbutton ="Save";
+  submitted = false;
+  errorMessage:any;
+  VehicleBrands:any;
+  // mobileNumberPattern = "^((\+91-?)|0)?[0-9]{10}$";
+
+  constructor(
+    private builder: FormBuilder,
+    private router: Router,
+    private newService:ServicerequestService,
+    private vehiclebrand: VehicleDetailsService,
+    private detailService:DetailsService,
+  ) { }
+
+  ngOnInit(): void {
+
+    this.newService.GetUser().subscribe(data =>  this.Repdata = data)
+    this.newService.GetDetails().subscribe(datas => this.Details =datas)
+    this.vehiclebrand.GetVehicleBrand().subscribe(datas => this.VehicleBrands =datas)
+  }
+
+
+  get bookingFormControl() {
+    return this.form.controls;
+  }
+  image: string = '';
+  imageWidth: any = '';
+  imageHeight: any = '';
+  price: any = '';
+  time: any = '';
+
+  form = new FormGroup({});
+  model: any = {};
+  // options: FormlyFormOptions = {};
+
+  options: FormlyFormOptions = {
+    formState: {
+      selectOptionsData: {
+        brands: [
+          { id: '1', name: 'Hero', typeId: '1' },
+          { id: '2', name: 'TVS', typeId: '1' },
+          { id: '3', name: 'Maruti Suzuki', typeId: '2' },
+          { id: '4', name: 'BMW', typeId: '2' },
+          { id: '5', name: 'Audi', typeId: '2' },
+          { id: '6', name: 'Bajaj', typeId: '1' },
+          { id: '7', name: 'Chevrolet', typeId: '2' },
+          { id: '8', name: 'Datsun', typeId: '2' },
+          { id: '9', name: 'Honda', typeId: '2' },
+          { id: '10', name: 'Honda', typeId: '1' },
+          { id: '11', name: 'Isuzu', typeId: '2' },
+          { id: '12', name: 'Jeep', typeId: '2' },
+          { id: '13', name: 'KTM', typeId: '1' },
+          { id: '14', name: 'Mahindra', typeId: '1' },
+          { id: '15', name: 'Mahindra', typeId: '2' },
+          { id: '16', name: 'Suzuki', typeId: '1' },
+          { id: '17', name: 'Mini', typeId: '2' },
+          { id: '18', name: 'Harley-Davidson', typeId: '1' },
+          { id: '19', name: 'Ford', typeId: '2' },
+          { id: '20', name: 'Hyundai', typeId: '2' },
+          { id: '21', name: 'Jaguar', typeId: '2' },
+          { id: '22', name: 'Kia', typeId: '2' },
+          { id: '23', name: 'Mercedes-Benz', typeId: '2' },
+          { id: '24', name: 'Royal Enfield', typeId: '1' },
+          { id: '25', name: 'Skoda', typeId: '2' },
+          { id: '26', name: 'Tata', typeId: '2' },
+          { id: '27', name: 'Volkswagen', typeId: '2' },
+          { id: '28', name: 'Yamaha', typeId: '1' },
+        ],
+        vehicleModels: [
+          { id: '1', name: 'Hero Splendor Plus', brandId: '1' },
+          { id: '2', name: 'Hero HF Deluxe', brandId: '1' },
+          { id: '3', name: 'TVS Jupiter', brandId: '2' },
+          { id: '4', name: 'TVS Apache RTR 160', brandId: '2' },
+          { id: '5', name: 'Maruti Swift', brandId: '3' },
+          { id: '6', name: 'Maruti Alto 800', brandId: '3' },
+          { id: '7', name: 'BMW X5', brandId: '4' },
+          { id: '8', name: 'BMW X3', brandId: '4' },
+          { id: '9', name: 'Audi Q2', brandId: '5' },
+          { id: '10', name: 'Audi A6', brandId: '5' },
+          { id: '11', name: 'Audi RS5', brandId: '5' },
+          { id: '12', name: 'Audi A4', brandId: '5' },
+          { id: '13', name: 'Audi Q8', brandId: '5' },
+          { id: '14', name: 'Audi A8 L', brandId: '5' },
+          { id: '15', name: 'Audi e-tron', brandId: '5' },
+          { id: '16', name: 'Audi RS Q8', brandId: '5' },
+          { id: '17', name: 'Bajaj Pulsar 150', brandId: '6' },
+          { id: '18', name: 'Bajaj Pulsar 125', brandId: '6' },
+          { id: '19', name: 'Bajaj Pulsar NS200', brandId: '6' },
+          { id: '20', name: 'Bajaj Pulsar NS125', brandId: '6' },
+          { id: '21', name: 'Bajaj Platina 100', brandId: '6' },
+          { id: '22', name: 'Bajaj Pulsar RS 200', brandId: '6' },
+          { id: '23', name: 'Bajaj Pulsar RS 220 F', brandId: '6' },
+          { id: '24', name: 'Bajaj Pulsar RS 180 F', brandId: '6' },
+          { id: '25', name: 'BMW 3 Series', brandId: '4' },
+          { id: '26', name: 'BMW 7 Series', brandId: '4' },
+          { id: '27', name: 'BMW X1', brandId: '4' },
+          { id: '28', name: 'BMW X7', brandId: '4' },
+          { id: '29', name: 'BMW z4', brandId: '4' },
+          { id: '30', name: 'BMW 75Series', brandId: '4' },
+          { id: '31', name: 'Chevrolet Aveo', brandId: '7' },
+          { id: '32', name: 'Chevrolet Aveo U-VA', brandId: '7' },
+          { id: '33', name: 'Chevrolet Beat', brandId: '7' },
+          { id: '34', name: 'Chevrolet Captiva', brandId: '7' },
+          { id: '35', name: 'Chevrolet Cruze', brandId: '7' },
+          { id: '36', name: 'Chevrolet Enjoy', brandId: '7' },
+          { id: '37', name: 'Chevrolet Forster', brandId: '7' },
+          { id: '38', name: 'Chevrolet Optra', brandId: '7' },
+          { id: '39', name: 'Datsun GO', brandId: '8' },
+          { id: '40', name: 'Datsun GO+', brandId: '8' },
+          { id: '41', name: 'Datsun redi-GO', brandId: '8' },
+          { id: '42', name: 'Honda WR-V', brandId: '9' },
+          { id: '43', name: 'Honda Jazz', brandId: '9' },
+          { id: '44', name: 'Honda City', brandId: '9' },
+          { id: '45', name: 'Honda HR-V', brandId: '9' },
+          { id: '46', name: 'Honda Amaze', brandId: '9' },
+          { id: '47', name: 'Honda Activa', brandId: '10' },
+          { id: '48', name: 'Honda Dio', brandId: '10' },
+          { id: '49', name: 'Honda Shine', brandId: '10' },
+          { id: '50', name: 'Honda SP 125', brandId: '10' },
+          { id: '51', name: 'Honda Hornet 2.0', brandId: '10' },
+          { id: '52', name: 'Honda Hness CB350', brandId: '10' },
+          { id: '53', name: 'Honda XBlade', brandId: '10' },
+          { id: '54', name: 'Honda CD 110 Dream', brandId: '10' },
+          { id: '55', name: 'Honda Grazia', brandId: '10' },
+          { id: '56', name: 'Isuszu MU-X', brandId: '11' },
+          { id: '57', name: 'Isuszu D-Max', brandId: '11' },
+          { id: '58', name: 'Jeep Compass', brandId: '12' },
+          { id: '59', name: 'Jeep Wrangler', brandId: '12' },
+          { id: '61', name: 'KTM RC 390', brandId: '13' },
+          { id: '62', name: 'KTM 125 Duke', brandId: '13' },
+          { id: '63', name: 'KTM RC 200', brandId: '13' },
+          { id: '64', name: 'KTM 200 Duke', brandId: '13' },
+          { id: '65', name: 'KTM 390 Adventure', brandId: '13' },
+          { id: '66', name: 'Mahindra Centuro', brandId: '14' },
+          { id: '67', name: 'Mahindra Duro Dz', brandId: '14' },
+          { id: '68', name: 'Mahindra Rodeo', brandId: '14' },
+          { id: '69', name: 'Mahindra Mojo', brandId: '14' },
+          { id: '70', name: 'Mahindra Gusto', brandId: '14' },
+          { id: '60', name: 'Mahindra Thar', brandId: '15' },
+          { id: '71', name: 'Mahindra XUV300', brandId: '15' },
+          { id: '72', name: 'Mahindra Bolero Neo', brandId: '15' },
+          { id: '73', name: 'Mahindra Scorpio', brandId: '15' },
+          { id: '74', name: 'Mahindra XUV500', brandId: '15' },
+          { id: '74', name: 'Mahindra XUV500', brandId: '15' },
+          { id: '75', name: 'Maruti Vitara Brezza', brandId: '3' },
+          { id: '76', name: 'Maruti Ertoga', brandId: '3' },
+          { id: '77', name: 'Maruti Baleno', brandId: '3' },
+          { id: '78', name: 'Maruti Dzire', brandId: '3' },
+          { id: '79', name: 'Maruti Wagon R', brandId: '3' },
+          { id: '80', name: 'Maruti XL6', brandId: '3' },
+          { id: '81', name: 'Suzuki Access 125', brandId: '16' },
+          { id: '82', name: 'Suzuki Hayabusa', brandId: '16' },
+          { id: '83', name: 'Suzuki Gixxer SF', brandId: '16' },
+          { id: '84', name: 'Suzuki Intruder', brandId: '16' },
+          { id: '85', name: 'Suzuki V-Strom 650XT', brandId: '16' },
+          { id: '86', name: 'Mini Cooper', brandId: '17' },
+          { id: '87', name: 'Mini Cooper Convertible', brandId: '17' },
+          { id: '88', name: 'Mini Countryman', brandId: '17' },
+          { id: '89', name: 'Hero Passion Pro', brandId: '1' },
+          { id: '90', name: 'Hero Pleasure Plus Pro', brandId: '1' },
+          { id: '91', name: 'Hero Super Splendor', brandId: '1' },
+          { id: '92', name: 'Hero XPulse', brandId: '1' },
+          { id: '93', name: 'TVS iQube Electric', brandId: '2' },
+          { id: '94', name: 'TVS XL 100', brandId: '2' },
+          { id: '95', name: 'TVS Sport', brandId: '2' },
+          { id: '96', name: 'Iron 883', brandId: '18' },
+          { id: '97', name: 'Forty Eight', brandId: '18' },
+          { id: '98', name: 'Fat Bob', brandId: '18' },
+          { id: '99', name: 'Street Bob', brandId: '18' },
+          { id: '100', name: 'EcoSport', brandId: '19' },
+          { id: '101', name: 'Emdeavour', brandId: '19' },
+          { id: '102', name: 'Figo', brandId: '19' },
+          { id: '103', name: 'Freestyle', brandId: '19' },
+          { id: '104', name: 'Aspire', brandId: '19' },
+          { id: '105', name: 'Creta', brandId: '20' },
+          { id: '106', name: 'Venue', brandId: '20' },
+          { id: '107', name: 'i20', brandId: '20' },
+          { id: '108', name: 'Grand i10 Nios', brandId: '20' },
+          { id: '109', name: 'Verna', brandId: '20' },
+          { id: '110', name: 'Aura', brandId: '20' },
+          { id: '111', name: 'Santro', brandId: '20' },
+          { id: '112', name: 'Elantra', brandId: '20' },
+          { id: '111', name: 'Alcazar', brandId: '20' },
+          { id: '111', name: 'Tucson', brandId: '20' },
+          { id: '112', name: 'F-Pace', brandId: '21' },
+          { id: '113', name: 'Jaguar XE', brandId: '21' },
+          { id: '114', name: 'Jaguar XF', brandId: '21' },
+          { id: '115', name: 'F-Type', brandId: '21' },
+          { id: '116', name: 'I-Pace', brandId: '21' },
+          { id: '117', name: 'E-Pace', brandId: '21' },
+          { id: '118', name: 'Sonet', brandId: '22' },
+          { id: '119', name: 'Seltos', brandId: '22' },
+          { id: '120', name: 'Carnival', brandId: '22' },
+          { id: '121', name: 'C-Class', brandId: '23' },
+          { id: '122', name: 'GLA', brandId: '23' },
+          { id: '123', name: 'Maybach GLS', brandId: '23' },
+          { id: '124', name: 'A-Class Limousine', brandId: '23' },
+          { id: '125', name: 'E-Class', brandId: '23' },
+          { id: '126', name: 'S-Class', brandId: '23' },
+          { id: '127', name: 'Classic 350', brandId: '24' },
+          { id: '128', name: 'Meteor 350', brandId: '24' },
+          { id: '129', name: 'Bullet 350', brandId: '24' },
+          { id: '130', name: 'Himalayan', brandId: '24' },
+          { id: '131', name: 'Continental GT 650', brandId: '24' },
+          { id: '132', name: 'Interceptor 650', brandId: '24' },
+          { id: '133', name: 'Kushaq', brandId: '25' },
+          { id: '134', name: 'Rapid TSI', brandId: '25' },
+          { id: '135', name: 'Octavia', brandId: '25' },
+          { id: '136', name: 'Superb', brandId: '25' },
+          { id: '137', name: 'Kamiq', brandId: '25' },
+          { id: '138', name: 'Tigor EV Facelift', brandId: '26' },
+          { id: '139', name: 'Altroz', brandId: '26' },
+          { id: '140', name: 'Nexon', brandId: '26' },
+          { id: '141', name: 'Harrier', brandId: '26' },
+          { id: '142', name: 'Safari', brandId: '26' },
+          { id: '143', name: 'Tiago', brandId: '26' },
+          { id: '144', name: 'Polo', brandId: '27' },
+          { id: '145', name: 'T-Roc', brandId: '27' },
+          { id: '146', name: 'Vento', brandId: '27' },
+          { id: '147', name: 'Tiguan', brandId: '27' },
+          { id: '148', name: 'YZF R15 V3', brandId: '28' },
+          { id: '149', name: 'FZ S FI', brandId: '28' },
+          { id: '150', name: 'MT 15', brandId: '28' },
+          { id: '151', name: 'FZ X', brandId: '28' },
+          { id: '152', name: 'FZ 25', brandId: '28' },
+          { id: '153', name: 'Fascino', brandId: '28' },
+          { id: '154', name: 'FZ FI', brandId: '28' },
+          { id: '155', name: 'Ray ZR 125', brandId: '28' },
+          
+        ],
+      },
+    },
+  };
+
+  fields: FormlyFieldConfig[] = [
+    {
+      fieldGroupClassName: 'display-flex',
+      fieldGroup: [
+        {
+          className: 'flex-1',
+          type: 'input',
+          key: 'name',
+
+          templateOptions: {
+            // label: 'First Name',
+            placeholder: 'Name',
+            required: true
+          },
+        },
+      ],
+    },
+    {
+      fieldGroupClassName: 'display-flex',
+      fieldGroup: [
+        {
+          className: 'type',
+          type: 'select',
+          key: 'type',
+          templateOptions: {
+            // type: 'radio',
+            // label: 'Gender',
+            placeholder: '---Select Your Vehicle---',
+            required: true,
+            name: 'type',
+            options: [{ name: 'Bike', id: '1' }, { name: 'Car', id: '2' }],
+            valueProp: 'id',
+            labelProp: 'name',
+          },
+
+          // expressionProperties: {
+          //   'templateOptions.disabled': '!model.firstName',
+          // },
+        },
+        {
+          key: 'brand',
+          className: 'brand',
+          type: 'select',
+          templateOptions: {
+            // label: 'Team',
+            placeholder: '  ---Select Vehicle Brand---',
+            options: [],
+            valueProp: 'id',
+            labelProp: 'name',
+            required: true,
+          },
+          expressionProperties: {
+            'templateOptions.options': 'formState.selectOptionsData.brands.filter(brand => brand.typeId === model.type)',
+            // reset model when updating select options
+            'model.brand': `field.templateOptions.options.find(o => o.id === model.brand) ? model.brand:null`,
+          },
+        },
+      ],
+    },
+    {
+      fieldGroupClassName: 'display-flex',
+      fieldGroup: [
+        {
+          key: 'vehicleModel',
+          type: 'select',
+          className: 'model',
+          templateOptions: {
+            // label: 'Player',
+            placeholder: ' ---Select Vehicle Model---',
+            options: [],
+            valueProp: 'id',
+            labelProp: 'name',
+            required: true,
+          },
+          expressionProperties: {
+            'templateOptions.options': 'formState.selectOptionsData.vehicleModels.filter(vehicleModel => vehicleModel.brandId === model.brand)',
+            // reset model when updating select options
+            'model.vehicleModel': `field.templateOptions.options.find(o => o.id === model.vehicleModel) ? model.vehicleModel:null`,
+          },
+        },
+        {
+          className: 'city',
+          type: 'input',
+          key: 'cityName',
+          templateOptions: {
+            // label: 'City',
+            placeholder: 'City',
+            required: true
+          },
+        },
+      ],
+    },
+    // {
+    //   template: '<hr /><div><strong>Address:</strong></div>',
+    // },
+    {
+      fieldGroupClassName: 'display-flex',
+      fieldGroup: [
+        {
+          className: 'location',
+          type: 'input',
+          key: 'location',
+          templateOptions: {
+            // label: 'Street',
+            placeholder: 'Location',
+            required: true
+          },
+        },
+      ],
+    },
+
+    {
+      fieldGroupClassName: 'display-flex',
+      fieldGroup: [
+        {
+          className: 'mobile',
+          key: 'mobile',
+          type: 'input',
+          templateOptions: {
+            // label: 'Sport',
+            required:true,
+            placeholder: 'Mobile Number',
+            options: [],
+            valueProp: 'id',
+            labelProp: 'name',
+            pattern: "^((\\+91-?)|0)?[0-9]{10}$",
+
+          },
+        },
+        {
+          className: 'fuel',
+          type: 'select',
+          key: 'fuel',
+          templateOptions: {
+            // type: 'radio',
+            // label: 'Gender',
+            required: true,
+            // name: 'gender',
+            placeholder: '---Select Fuel---',
+            options: [{ name: 'Petrol', id: '1' }, { name: 'Diesel', id: '2' }],
+            valueProp: 'name',
+            labelProp: 'name',
+          },
+        },
+      ],
+    },
+
+    {
+      fieldGroupClassName: 'display-flex',
+      fieldGroup: [
+        {
+          className: 'issue',
+          type: 'input',
+          key: 'issue',
+          templateOptions: {
+        
+            placeholder: 'Enter your vehicle problem(If Known)',
+            options: [],
+            valueProp: 'value',
+            labelProp: 'name',
+          },
+        },
+      ],
+    }
+  ];
+
+
+
+   onSubmit =(MajorService:any) => {
+    this.submitted = true;
+    if (this.form.valid) {
+
+      MajorService.mode= this.valbutton;
+      this.detailService.saveMajorService(MajorService).subscribe(data =>  
+        { 
+          this.ngOnInit(); 
+        } 
+        , error => this.errorMessage = error 
+      ) 
+      // alert("Your request is submited. We will reach you with in 30 minutes")
+      Swal.fire(
+        'Thank you!',
+        'Your request has been successfully submitted. We will call you within 15 minutes to discuss pricing packages.',
+        'success'
+      ).then((result) => {
+        if (result.isConfirmed) {
+          this.router.navigateByUrl('index');  
+        }
+      })
+
+
+      console.table(this.form.value);
+    }
+  }
+
+}

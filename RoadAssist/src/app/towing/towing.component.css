@@ -1,0 +1,112 @@
+body{
+    background-image: url(../../assets/images/towingbg4.jpg); 
+    /* background-image: url(../../assets/images/formbg2.jpeg);  */
+    background-size: cover;
+}
+/* radio */
+.input-hidden {
+    position: absolute;
+    left: -100%;
+    top:10%;
+    /* padding-left: 20px; */
+    margin-left: 20%;
+    margin-top: 20%;
+  }
+  
+  input[type=radio]:checked + label>img {
+    border: 1px solid #fff;
+    box-shadow: 0 0 3px 3px #090;
+  }
+  
+  /* Stuff after this is only to make things more pretty */
+  input[type=radio] + label>img {
+    /* border: 1px dashed #444; */
+    width: 100px;
+    height: 100px;
+    transition: 500ms all;
+    border-radius: 50%;
+    
+  }
+  
+  html {
+    background-color: #fff;
+    background-size: 100% 1.2em;
+    background-image: 
+      linear-gradient(
+        90deg, 
+        transparent 79px, 
+        #abced4 79px, 
+        #abced4 81px, 
+        transparent 81px
+      ),
+      linear-gradient(
+        #eee .1em, 
+        transparent .1em
+      );
+  }
+
+  /* new form */
+  .signup-form{
+    height:auto;
+    width:800px;
+    margin-top:5%;
+    margin-left:19%;
+    text-align: center;
+    background-color:rgba(179, 179, 179, 0.815);
+}
+.Signup-head{
+    padding:8px;
+}
+.signup-content .radio{
+    margin:10px 10px;
+}
+.signup-content2 .input{
+    width:500px;
+    height: 40px;
+    padding:5px;
+    margin:20px;
+    color:black;
+}
+.signup-content2 .input1{
+    margin:10px;
+    padding:5px;
+    color:black;
+    width:240px;
+    height: 40px;
+    
+}
+
+.signup-content2 .submit-btn{
+    border:none;
+    outline:none;
+    width:200px;
+    padding:10px;
+}
+
+/* fuel radio */
+input[type=radio]:checked + label>div {
+  border: 1px solid rgb(0, 0, 0);
+  /* box-shadow: 0 0 3px 3px #090; */
+  background-color: rgb(194, 240, 194);
+  color: rgb(0, 0, 0);
+}
+
+/* Stuff after this is only to make things more pretty */
+input[type=radio] + label>div {
+  /* border: 1px dashed #444; */
+  width: 120px;
+  height: 36px;
+  transition: 500ms all;
+  padding:4px;
+  background-color: white;
+  border: 1px solid rgb(0, 0, 0);
+  /* border-radius: 50%; */
+  
+}
+
+input[name='fuel']{
+    /* margin:10px; */
+    padding:5px;
+    color:black;
+    width:20px;
+}

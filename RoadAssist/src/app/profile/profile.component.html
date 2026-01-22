@@ -1,0 +1,63 @@
+<app-login-navbar></app-login-navbar>
+
+<body *ngIf="isLoggedIn else login">
+    <div class="jumbotron">
+        <div class="container">
+            <div class="choose"><br><br><br><br><br>
+                <a href="../profile" style=" color: rgb(45, 45, 179);">Account Information</a><br><br>
+                <a href="../change-password" style=" color: rgb(31, 31, 31);">Change Password</a><br><br>
+                <a href="../service-provided" style=" color: rgb(31, 31, 31);">Services Provided</a><br><br>
+            </div>
+            <br><br><br><br><br><br><br><br><br><br><br><br>
+            <div class="vertical"></div>
+            <h3 style="text-transform: uppercase;"> <strong>Account Information - {{ currentUser.name }}</strong></h3>
+            <form class='form' [formGroup]="updateDetails" #userForm=ngForm (ngSubmit)=" update()">
+            <div class="card">
+                <br>
+                <div class="row">
+                    <div class="col-xs-6 col-md-6" id="input1">
+                        <strong>User Name:</strong>
+                    </div>
+                    <div class="col-xs-6 col-md-6" id="input2">
+                        <input type="text" readonly=true value="{{currentUser.username}}" >
+                    </div>
+
+   
+                </div>
+                <div class="row">
+                    <div class="col-xs-6 col-md-6" id="input1">
+                        <strong>Phone Number:</strong>
+                    </div>
+                    <div class="col-xs-6 col-md-6" id="input2" >
+                        <input type="text"  value="{{currentUser.contact}}" >
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-6 col-md-6" id="input1">
+                        <strong>Working City:</strong>
+                    </div>
+                    <div class="col-xs-6 col-md-6" id="input2">
+                        <input type="text" value="{{currentUser.city}}" >
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-6 col-md-6" id="input1">
+                        <strong>Email Address:</strong>
+                    </div>
+                    <div class="col-xs-6 col-md-6" id="input2">
+                        <input type="text"  value=" {{ currentUser.email }}" >
+                    </div>
+                </div>
+            </div>
+            <br><br><br><br><br><br><br><br><br><br>
+            <button type="submit" class="btn" >update</button>
+        </form>
+       <h2> {{this.errorMessage}}</h2>
+            <br><br><br><br>
+        </div>
+        <br>
+    </div>
+</body>
+<ng-template #login>
+    {{logout()}}
+</ng-template>

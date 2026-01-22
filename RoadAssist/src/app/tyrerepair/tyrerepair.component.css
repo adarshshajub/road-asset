@@ -1,0 +1,132 @@
+body{
+    background-image: url(../../assets/images/servicebg.jpg);
+    background-size: cover;
+}
+.heading{
+    padding-left: 3%;
+    color: 
+    rgb(134, 72, 72);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-weight: bold;
+    
+}
+#img1{
+  position: absolute;
+  margin-left: 65%; 
+  margin-top: -12%; 
+  width: 280px;
+  /* height: 300px; */
+}
+.price{
+    padding-left: 3.5%;
+    font-size: larger;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+.butn{
+    margin: 8%;
+    background-color: #4CAF50 ;
+    color: white;
+    padding: 10px 20px;
+    /* margin: 8px 0; */
+    border: none;
+    cursor: pointer;
+    width: 23%;
+    opacity: 0.9;
+    font-size: large;
+    text-align: center;
+    text-decoration: none;
+}
+.butn:hover{
+    background-color: #58be5c ;
+}
+
+.jumbhead{
+    position: absolute;
+    margin-top:5%;
+    margin-left: 2.5%;
+    font-family:Monaco;
+    /* font-weight: bold; */
+    font-size: xx-large;
+    
+}
+.jumbotron #img11,#img12,#img13,#img14 {
+    /* margin-left: 15%; */
+    /* padding-right: 5%; */
+    
+    width: 10%;
+}
+#img11{
+    margin-left: 22%;
+}
+#img12{
+    margin-left: 10%;
+}
+#img13{
+    margin-left: 10%;
+}
+#img14{
+    margin-left: 10%;
+}
+#p1{
+    position: absolute;
+    margin-top:1%;
+    margin-left: 19%;
+    text-align: center;
+}
+#p2{
+    position: absolute;
+    margin-top:1%;
+    margin-left: 37%;
+    text-align: center;
+}
+#p3{
+    position: absolute;
+    margin-top:1%;
+    margin-left: 56.5%;
+    text-align: center;
+}
+#p4{
+    position: absolute;
+    margin-top:1%;
+    margin-left: 76%;
+    text-align: center;
+}
+
+#dis1{
+    text-align: left;
+    margin-right: 45%;
+    padding-left: 3%;
+    font-size: larger;
+    font-family: Helvetica;
+}
+#disimg1{
+    position: absolute;
+    margin-top: -28%;
+    left: 58%;
+    padding-right: 4%;
+    width: 45%;
+}
+#dis2{
+    text-align: left;
+    margin-right: 3%;
+    padding-left: 52%;
+    font-size: larger;
+    font-family: Helvetica;
+    font-weight: bold;
+}
+#dis3{
+    text-align: left;
+    margin-right: 3%;
+    padding-left: 50%;
+    font-size: larger;
+    font-family: Helvetica;
+    
+}
+#disimg2{
+    position: absolute;
+    margin-top: -36%;
+    right: 56%;
+    padding-left: 6%;
+    width: 48%;
+    
+}

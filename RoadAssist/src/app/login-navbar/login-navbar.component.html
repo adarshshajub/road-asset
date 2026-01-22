@@ -1,0 +1,103 @@
+<head>
+  <link href="//maxcdn.bootstrapcdn.com/bootstrap/4.1.1/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css"
+    integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.2.0/css/all.css"
+    integrity="sha384-hWVjflwFxL6sNzntih27bfxkr27PmbbK/iSvJ+a4+0owXq79v+lsFkW54bOGbiDQ" crossorigin="anonymous">
+</head>
+
+<body *ngIf="isLoggedIn else login">
+  <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+    integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
+    crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js"
+    integrity="sha384-ZMP7rVo3mIykV+2+9J3UJ46jBk0WLaUAdn689aCwoqbBJiSnjAK/l8WvCWPIPm49"
+    crossorigin="anonymous"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js"
+    integrity="sha384-ChfqqxuZUCnJSK3+MXmPNIyE6ZbWh2IMqE241rYiqJxyMiZ6OW/JmZQ5stwEULTy"
+    crossorigin="anonymous"></script>
+  <script src="//maxcdn.bootstrapcdn.com/bootstrap/4.1.1/js/bootstrap.min.js"></script>
+  <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+
+
+  <!-- <div class="pos-f-t">
+    <nav class="navbar navbar-expand-lg  navbar-dark bg-dark navbar-inverse">
+      <div class="container-fluid">
+        <div>
+          <a class="navbar-brand" routerLink='#' id='brand'><img src="../../assets/images/logo5.png"></a>
+        </div>
+        <div style="text-align: right;" class='navlist'>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent" style="padding-left: 35px;">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+              <li class="nav-item">
+                <a class="nav-link active" aria-current="page" id='nav' routerLink='../profile'>Profile</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link active" aria-current="page" id='nav' (click)="logout()">Logout</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </div> -->
+
+  <!--Navbar-->
+  <div id="navbar">
+    <mdb-navbar SideClass="navbar navbar-expand-lg  navbar-dark bg-dark navbar-inverse" [containerInside]="false">
+      <div class="container-fluid">
+        <!-- Navbar brand -->
+        <mdb-navbar-brand>
+          <a class="navbar-brand" routerLink='../serviceProvider' id='brand'><img
+              src="../../assets/images/logo5.png"></a>
+        </mdb-navbar-brand>
+
+        <div style="text-align: right;" class='navlist'>
+          <!-- Collapsible content -->
+          <div class="collapse navbar-collapse" id="navbarSupportedContent" style="padding-left: 35px;">
+            <!-- Links -->
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+              <li class="nav-item">
+                <a class="nav-link active" routerLink='../serviceProvider' id='nav'  mdbWavesEffect>
+                  Home
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link waves-light active" routerLink='../contact' id='nav' mdbWavesEffect>
+                  Contact
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link waves-light active" id='nav' mdbWavesEffect>
+                  Price
+                </a>
+              </li>
+
+              <!-- Dropdown -->
+              <li class="nav-item dropdown" dropdown>
+                <div style="text-transform:lowercase;">
+                  <a dropdownToggle mdbWavesEffect type="button" id='nav' class="nav-link dropdown-toggle waves-light active"
+                    style="text-transform:capitalize;" mdbWavesEffect>
+                    <mdb-icon fas icon="user"></mdb-icon>{{this.name}}
+                  </a>
+                </div>
+                <div *dropdownMenu class="dropdown-menu dropdown-menu-right dropdown dropdown-primary" role="menu">
+                  <a class="dropdown-item waves-light" id='nav' mdbWavesEffect routerLink='../profile'>My account</a>
+                  <a class="dropdown-item waves-light" id='nav' mdbWavesEffect (click)="logout()">Log out</a>
+                </div>
+              </li>
+
+            </ul>
+            <!-- Links -->
+          </div>
+        </div>
+        <!-- Collapsible content -->
+      </div>
+    </mdb-navbar>
+  </div>
+  <!--/.Navbar-->
+
+</body>
+<ng-template #login>
+  {{logout()}}
+</ng-template>

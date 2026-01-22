@@ -1,0 +1,185 @@
+[
+    {
+        "fieldGroupClassName": "display-flex",
+        "fieldGroup": [
+            {
+                "className": "flex-1",
+                "type": "input",
+                "key": "name",
+                "templateOptions": {
+                    "placeholder": "Name",
+                    "required": true
+                }
+            }
+        ]
+    },
+    {
+        "fieldGroupClassName": "display-flex",
+        "fieldGroup": [
+            {
+                "className": "type",
+                "type": "select",
+                "key": "type",
+                "templateOptions": {
+                    "placeholder": "---Select Your Vehicle---",
+                    "required": true,
+                    "name": "type",
+                    "options": [
+                        {
+                            "name": "Bike",
+                            "id": "1"
+                        },
+                        {
+                            "name": "Car",
+                            "id": "2"
+                        }
+                    ],
+                    "valueProp": "id",
+                    "labelProp": "name"
+                }
+            },
+            {
+                "key": "brand",
+                "className": "brand",
+                "type": "select",
+                "templateOptions": {
+                    "placeholder": "  ---Select Vehicle Brand---",
+                    "options": [],
+                    "valueProp": "id",
+                    "labelProp": "name",
+                    "required": true
+                },
+                "expressionProperties": {
+                    "templateOptions.options": "formState.selectOptionsData.brands.filter(brand => brand.typeId === model.type)",
+                    "model.brand": "field.templateOptions.options.find(o => o.id === model.brand) ? model.brand:null"
+                }
+            }
+        ]
+    },
+    {
+        "fieldGroupClassName": "display-flex",
+        "fieldGroup": [
+            {
+                "key": "vehicleModel",
+                "type": "select",
+                "className": "model",
+                "templateOptions": {
+                    "placeholder": " ---Select Vehicle Model---",
+                    "options": [],
+                    "valueProp": "id",
+                    "labelProp": "name",
+                    "required": true
+                },
+                "expressionProperties": {
+                    "templateOptions.options": "formState.selectOptionsData.vehicleModels.filter(vehicleModel => vehicleModel.brandId === model.brand)",
+                    "model.vehicleModel": "field.templateOptions.options.find(o => o.id === model.vehicleModel) ? model.vehicleModel:null"
+                }
+            },
+            {
+                "className": "city",
+                "type": "input",
+                "key": "cityName",
+                "templateOptions": {
+                    "placeholder": "City",
+                    "required": true
+                }
+            }
+        ]
+    },
+    {
+        "fieldGroupClassName": "display-flex",
+        "fieldGroup": [
+            {
+                "className": "location",
+                "type": "input",
+                "key": "location",
+                "templateOptions": {
+                    "placeholder": "Location",
+                    "required": true
+                }
+            }
+        ]
+    },
+    {
+        "fieldGroupClassName": "display-flex",
+        "fieldGroup": [
+            {
+                "className": "issue",
+                "type": "select",
+                "key": "issue",
+                "templateOptions": {
+                    "required": true,
+                    "placeholder": "---Select Vehicle Problem---",
+                    "options": [
+                        {
+                            "name": "Emergency Fuel",
+                            "id": "1",
+                            "value": "Emergency fuel"
+                        },
+                        {
+                            "name": "Battery Jumpstart",
+                            "id": "2",
+                            "value": "Battery jumpstart"
+                        },
+                        {
+                            "name": "Onspot Repair",
+                            "id": "3",
+                            "value": "Onspot repair"
+                        },
+                        {
+                            "name": "Flat Tyre Repair",
+                            "id": "4",
+                            "value": "Flat tyre repair"
+                        },
+                        {
+                            "name": "Key Unlocking",
+                            "id": "5",
+                            "value": "Key unlocking"
+                        }
+                    ],
+                    "valueProp": "value",
+                    "labelProp": "name"
+                }
+            },
+            {
+                "className": "fuel",
+                "type": "select",
+                "key": "fuel",
+                "templateOptions": {
+                    "required": true,
+                    "placeholder": "---Select Fuel---",
+                    "options": [
+                        {
+                            "name": "Petrol",
+                            "id": "1"
+                        },
+                        {
+                            "name": "Diesel",
+                            "id": "2"
+                        }
+                    ],
+                    "valueProp": "name",
+                    "labelProp": "name"
+                }
+            }
+        ]
+    },
+    {
+      "fieldGroupClassName": "display-flex",
+      "fieldGroup": [
+            {
+          "className": "mobile",
+          "key": "mobile",
+          "type": "input",
+          "templateOptions": {
+            "required": true,
+            "placeholder": "Mobile Number",
+            "options": [],
+            "valueProp": "id",
+            "labelProp": "name",
+            "pattern": "^((\\+91-?)|0)?[0-9]{10}$"
+                }
+            }
+        ]
+    }
+]

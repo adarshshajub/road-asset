@@ -1,0 +1,38 @@
+<app-login-navbar></app-login-navbar>
+<body *ngIf="isLoggedIn else login">
+  
+<!-- jumbotron -->
+  <div class="jumbotron">
+    <!-- <h1 class="heading">WELCOME TO ROAD ASSIST</h1><br> -->
+    <h1 class="heading" style="text-align: center;">CHOOSE YOUR SERVICE</h1>
+    <hr class="my-3" style="margin: 25%;">
+    <br>
+    <a routerLink='#' style="text-decoration: none; color: rgb(31, 31, 31);">
+    <div class="card">
+        <img src="../../assets/images/RoadEm.jpg" width="358px" height="250px">
+        <h3 style="left: 20%;"><br>Road Side Emergency</h3><br>
+        <p>Onspot Repair, Tyre Repair, Key Unlocking,<br> Emergency Fuel, Battery Jumpstart</p>
+        <br><br><br>
+    </div></a>
+    <a routerLink='#' style="text-decoration: none; color: rgb(31, 31, 31);">
+    <div class="card">
+        <img src="../../assets/images/toweringIndex.jpg" width="358px" height="250px">
+        <h3 style="left: 28%;"><br>Towing Service</h3><br>
+        <p> Bike flatbed towing, Car flatbed towing & Car lifting towing</p>
+        <br><br><br>
+    </div>
+    </a>
+    <a routerLink='#' style="text-decoration: none; color: rgb(31, 31, 31);">
+    <div class="card">
+        <img src="../../assets/images/1.jpeg" width="358px" height="250px">
+        <h3 style="left: 20%;"><br>Major Repair</h3><br>
+        <p> All kind of major repairs for both <br>bikes & cars.</p>
+        <br><br><br>
+    </div>
+    </a>
+</div>
+</body>
+<ng-template #login >
+  {{logout()}}
+  Please login
+</ng-template>

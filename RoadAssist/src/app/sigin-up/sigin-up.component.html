@@ -1,0 +1,121 @@
+<head>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"
+        integrity="sha384-wvfXpqpZZVQGK6TAh5PVlGOfQNHSoD2xbE+QkPxCAFlNEevoEH3Sl0sibVcOQVnN" crossorigin="anonymous">
+
+</head>
+
+<body>
+    <app-navbar></app-navbar>
+    <script src="./js/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"
+        integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN"
+        crossorigin="anonymous"> </script>
+    <script src="./js/bootstrap.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/js/bootstrap.min.js"></script>
+
+    <div class="card-form">
+        <br>
+        <div class="heading">
+            <h1>JOIN ROAD ASSIST NETWORK</h1>
+        </div>
+        <form class='form' [formGroup]="signUp" #userForm=ngForm (ngSubmit)=" register(userForm.value)">
+            <div class="box">
+                <div class="Signup-head">
+                    <h1>Sign Up</h1>
+                </div>
+                <div class="signup-content">
+                    <div class="input-group form-group" id="input">
+                        <input type="text" placeholder="Name" class="form-control" name="name" id="name"
+                            formControlName="name" required>
+                    </div>
+                    <div class="input-group form-group" id="input">
+                        <input type="text" placeholder="Username " class="form-control" name="username" id="username"
+                            formControlName="username" required>
+                    </div>
+                    <div class="input-group form-group" id="input">
+                        <input type="text" placeholder="Email" class="form-control" name="email" id="email"
+                            formControlName="email" required>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-6 col-md-6" id="input1">
+                            <input type="text" placeholder="City" class="form-control" name="city" id="city"
+                                formControlName="city" required>
+                        </div>
+                        <div class="col-xs-6 col-md-6" id="input2">
+                            <input type="text" placeholder="Mobile Number" class="form-control" name="contact"
+                                id="contact" formControlName="contact" required>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-6 col-md-6" id="input1">
+                            <input type="password" placeholder="Password" class="form-control" name="password"
+                                id="password" formControlName="password" required>
+                        </div>
+                        <div class="col-xs-6 col-md-6" id="input2">
+                            <input type="password" placeholder="Confirm Password" class="form-control"
+                                name="password" id="password" formControlName="confirmPd" required>
+                        </div>
+                    </div>
+                    
+                    <div class="text-danger" id="errMsg"
+                        *ngIf="((SignUpFormControl.contact.touched || submitted) && SignUpFormControl.contact.errors?.required)
+                            ||((SignUpFormControl.username.touched || submitted) && SignUpFormControl.username.errors?.required)
+                            ||((SignUpFormControl.name.touched || submitted) && SignUpFormControl.name.errors?.required)
+                            ||((SignUpFormControl.city.touched || submitted) && SignUpFormControl.city.errors?.required)
+                            ||((SignUpFormControl.email.touched || submitted) && SignUpFormControl.email.errors?.required)
+                            ||((SignUpFormControl.password.touched || submitted) && SignUpFormControl.password.errors?.required)">
+                        Please Fill Mandatory Fields 
+                    </div>
+                    <div class="text-danger" id="errMsg" *ngIf="( submitted && !SignUpFormControl.contact.errors?.required 
+                        && !SignUpFormControl.username.errors?.required && !SignUpFormControl.name.errors?.required 
+                        && !SignUpFormControl.city.errors?.required && !SignUpFormControl.password.errors?.required
+                        && !SignUpFormControl.email.errors?.required ) ">
+                        <div *ngIf="(!SignUpFormControl.email.valid)" id="error" class="text-danger">
+                            Please enter a valid Email
+                        </div>
+                    </div>
+                    <div class="text-danger" id="errMsg" *ngIf="( submitted && !SignUpFormControl.contact.errors?.required 
+                        && !SignUpFormControl.username.errors?.required && !SignUpFormControl.name.errors?.required 
+                        && !SignUpFormControl.city.errors?.required && !SignUpFormControl.password.errors?.required
+                        && !SignUpFormControl.email.errors?.required && SignUpFormControl.email.valid) ">
+                        <div *ngIf="(!SignUpFormControl.contact.valid)" id="error" class="text-danger">
+                            Please enter a valid Mobile Number
+                        </div>
+                    </div>
+                    <div class="text-danger" id="errMsg" *ngIf="( submitted && !SignUpFormControl.contact.errors?.required 
+                        && !SignUpFormControl.username.errors?.required && !SignUpFormControl.name.errors?.required 
+                        && !SignUpFormControl.city.errors?.required && !SignUpFormControl.password.errors?.required
+                        && !SignUpFormControl.email.errors?.required && SignUpFormControl.contact.valid 
+                        && SignUpFormControl.email.valid) ">
+                        <div *ngIf="(!SignUpFormControl.password.valid)" id="error" class="text-danger">
+                            Password is not Valid! <br>Enter Min 3 and Max 10 Characters
+                        </div>
+                    </div>
+                    <div class="text-danger" id="errMsg" *ngIf="( submitted && !SignUpFormControl.contact.errors?.required 
+                    && !SignUpFormControl.username.errors?.required && !SignUpFormControl.name.errors?.required 
+                    && !SignUpFormControl.city.errors?.required && !SignUpFormControl.password.errors?.required
+                    && !SignUpFormControl.email.errors?.required && SignUpFormControl.contact.valid 
+                    && SignUpFormControl.email.valid && SignUpFormControl.password.valid) ">
+                    <div *ngIf="(SignUpFormControl.password.value != SignUpFormControl.confirmPd.value )" id="error" class="text-danger">
+                        Password & Confirm Password are Different
+                     </div>
+                </div>
+                    <div class="text-danger" id="errMsg" *ngIf="( submitted && !SignUpFormControl.contact.errors?.required 
+                    && !SignUpFormControl.username.errors?.required && !SignUpFormControl.name.errors?.required 
+                    && !SignUpFormControl.city.errors?.required && !SignUpFormControl.password.errors?.required
+                    && !SignUpFormControl.email.errors?.required && SignUpFormControl.contact.valid 
+                    && SignUpFormControl.email.valid && SignUpFormControl.password.valid) ">
+                    {{this.errorMessage}}
+                </div>
+                    <br>
+                    <button type="submit" class="btn" >Sign Up</button>
+                    <div class="login">
+                        <h5>Already have an account. <a href="../joblogin"> Login </a></h5> 
+                    </div>
+                </div>
+            </div>
+        </form>
+        <br><br><br>
+    </div>
+</body>

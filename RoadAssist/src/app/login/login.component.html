@@ -1,0 +1,51 @@
+<body>
+    <app-navbar></app-navbar>
+<div class="container"><br><br>
+    <form class='form' [formGroup]="login" #userForm=ngForm (ngSubmit)=" onSubmit(userForm.value)">
+        <div class="box">
+            <div class="heading">
+                <h1>DRIVING YOUR SUCCESS</h1>
+                <p class="phead">More Jobs | More Money </p>
+                <hr>
+            </div>
+            <div class="loginbox">
+                <div class="formHeading">
+                    <h2>Login</h2>
+                </div>
+                <div class="formInput">
+                <div class="input-group form-group" id="input">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text"><i class="fas fa-user"></i></span>
+                    </div>
+                    <input type="text" placeholder="USERNAME" class="form-control input_user" name="username" id="username"
+                    formControlName="username" required>     
+                </div>
+                <div class="input-group form-group" id="input">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text"><i class="fas fa-key"></i></span>
+                    </div>
+                    <input type="password" placeholder="PASSWORD" class="form-control" name="password" id="password"
+                    formControlName="password" required>
+                </div> 
+
+                <div class="text" id="errMsg" *ngIf=
+                    "((loginFormControl.username.touched || isLoggedIn) && loginFormControl.username.errors?.required)
+                    ||((loginFormControl.password.touched || isLoggedIn) && loginFormControl.password.errors?.required)">
+                    Please fill the Fields <br>
+                </div>
+                <div class="text" id="errMsg"
+                *ngIf="(isLoggedIn && !loginFormControl.username.errors?.required && !loginFormControl.password.errors?.required)">
+                    {{this.errorMessage}}
+                </div>
+                <input type="submit" class="btn" value="Login"><br>
+                <!-- <button type="submit" class="btn">Login</button><br> -->
+
+                <div class="signin">
+                    <h5>Don't have an account? <a href="../jobSignUp">Join </a></h5> 
+                </div>
+            </div>
+        </div>
+    </div>
+    </form>
+</div><br><br><br>
+</body>

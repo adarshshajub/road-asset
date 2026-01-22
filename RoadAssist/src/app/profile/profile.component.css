@@ -1,0 +1,65 @@
+.container{
+    /* margin-top: 2%; */
+    width: 80;
+    background-color: white;
+    box-shadow: 0px 4px 8px 0 rgba(161, 159, 159, 0.2)
+}
+
+.container h3{
+    margin-top: -34%;
+    margin-left: 26%;
+}
+.container button{
+    margin-left: 45%;
+    margin-top: 1%;
+    width: 15%;
+    background-color: rgb(71, 71, 201);
+    color: whitesmoke;
+    border: 0;
+    padding: .25%;
+    
+}
+.container .choose a{
+    margin-left: 2%;
+    text-decoration: none;
+    font-size: large;
+    font-weight: 500;
+}
+
+.vertical {
+    border-left: 3px solid rgb(24, 23, 23);
+    height: 12cm;
+    /* position:absolute; */
+    margin-left: 20%;
+    margin-top: -48%;
+}
+.card{
+    /* padding-top: 2%;
+    text-align: center; */
+    /* width: 50%; */
+    position: absolute;
+    margin-top: 2% ;
+    height:auto;
+    width: 50%;
+    display: inline-block;
+    margin-left: 23%;
+    border-radius: 0mm;
+    border: 2%;
+    border-color: rgb(189, 189, 189);
+    box-shadow: 0px 4px 8px 0 rgba(161, 159, 159, 0.2);
+}
+.card input{
+    border: 1;
+    width: 100%;
+}
+#input1{
+    margin-left: 10%;
+    margin-bottom: 2.5%;
+    margin-top: .5%;
+}
+#input2{
+     margin-left: -28%;
+     margin-bottom: 2.5%;
+     margin-top: .5%;
+     /* margin-right: 10%; */
+ }

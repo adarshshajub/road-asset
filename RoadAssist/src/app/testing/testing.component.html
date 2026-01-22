@@ -1,0 +1,29 @@
+<app-navbar></app-navbar>
+<form [formGroup]="form" (ngSubmit)="submit()">
+    <formly-form [model]="model" [fields]="fields" [form]="form"></formly-form>
+    <button type="submit" class="btn btn-primary" [disabled]="!form.valid">Submit</button>
+  </form>
+
+  <h3>
+    <strong>{{ currentUser.name }}</strong> Profile
+  </h3>
+  <p>
+    <strong>Token:</strong>
+    {{ currentUser.accessToken.substring(0, 20) }} ...
+    {{ currentUser.accessToken.substr(currentUser.accessToken.length - 20) }}
+  </p>
+  <p>
+    <strong>UserName:</strong>
+    {{currentUser.username}}<br>
+    <strong>Name:</strong>
+    {{currentUser.name}}<br>
+    <strong>City:</strong>
+    {{currentUser.city}}<br>
+    <strong>contact:</strong>
+    {{currentUser.contact}}<br>
+    <strong>Email:</strong>
+    {{ currentUser.email }}
+  </p>  
+
+
+  
